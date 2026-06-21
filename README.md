@@ -79,6 +79,31 @@ uv:
 uv venv && uv pip install -e ".[dev]"
 ```
 
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph Ingest["Ingest / Index (build time)"]
+        A[".md / .txt / .pdf files"] --> B["chunk_text<br/>paragraph-aware,<br/>max_chars=600, overlap=80"]
+        B --> C["embed chunks<br/>MiniLM, hashing fallback"]
+        C --> D[("VectorIndex<br/>unit-norm matrix")]
+    end
+
+    Q["question"] --> E["embed query"]
+    D --> R
+    E --> R["retrieve top-k<br/>cosine, k=4 descending"]
+    R --> G{"results and<br/>top_score >= 0.25?"}
+
+    G -->|"no / weak"| REF1["refuse<br/>(out of scope)"]
+    G -->|"yes"| L["LLM answer<br/>Anthropic / FakeClient"]
+    L --> H{"LLM returned<br/>refusal text?"}
+    H -->|"yes"| REF2["refuse"]
+    H -->|"no"| CIT["parse [n] citations"]
+    CIT --> ANS["answer with<br/>inline citations"]
+```
+
+Documents are chunked, embedded, and stored in an in-memory cosine index; a query retrieves the top-k chunks and, if the top score clears the threshold, an LLM answers with inline `[n]` citations, otherwise the pipeline refuses. A second refusal path covers the case where the LLM itself reports it lacks the context.
+
 ## How it works
 
 The pipeline is five small steps, each in its own module:
