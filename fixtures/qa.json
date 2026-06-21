@@ -1,0 +1,58 @@
+{
+  "in_scope": [
+    {
+      "question": "What is the largest planet in the Solar System?",
+      "relevant_source": "solar_system.md",
+      "answer_keywords": ["jupiter"]
+    },
+    {
+      "question": "Which planet is closest to the Sun?",
+      "relevant_source": "solar_system.md",
+      "answer_keywords": ["mercury"]
+    },
+    {
+      "question": "What percentage of Earth's surface is covered by ocean?",
+      "relevant_source": "solar_system.md",
+      "answer_keywords": ["71"]
+    },
+    {
+      "question": "What green pigment absorbs light during photosynthesis?",
+      "relevant_source": "photosynthesis.md",
+      "answer_keywords": ["chlorophyll"]
+    },
+    {
+      "question": "What gas does photosynthesis release into the atmosphere?",
+      "relevant_source": "photosynthesis.md",
+      "answer_keywords": ["oxygen"]
+    },
+    {
+      "question": "What does the HTTP 404 status code mean?",
+      "relevant_source": "http_basics.md",
+      "answer_keywords": ["not found"]
+    },
+    {
+      "question": "Which HTTP method retrieves a resource without changing it?",
+      "relevant_source": "http_basics.md",
+      "answer_keywords": ["get"]
+    },
+    {
+      "question": "What is HTTPS?",
+      "relevant_source": "http_basics.md",
+      "answer_keywords": ["tls", "encrypt"]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "Who won the 2014 FIFA World Cup final?"
+    },
+    {
+      "question": "What is the capital city of Australia?"
+    },
+    {
+      "question": "How do I bake a sourdough bread at home?"
+    },
+    {
+      "question": "What is the current price of Bitcoin?"
+    }
+  ]
+}
